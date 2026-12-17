@@ -8,5 +8,5 @@
 //   Without one, a plain dark card is shown until the visitor presses play.
 export const SESSION_RECAP = {
   reelUrl: "https://www.instagram.com/reel/Df-NtvFqJL0/?knvt=MTNrY2k1cDIwNXYzbw==",
-  poster: "",
+  poster: "/images/packs/goudi-recap.jpg",
 };
