@@ -17,9 +17,10 @@ export const STUDIO = {
 };
 
 export const PACKS = [
-  { name: "Pack Étudiant", price: "900 DH (800 DH avec carte étudiant)", features: ["Enregistrement", "Mixage", "Mastering", "Shooting offert", "Session limitée à 5 heures (chaque heure supplémentaire : 100 DH)"] },
-  { name: "Pack Pro", price: "1500 DH", features: ["Enregistrement", "Mixage", "Mastering", "Instrumentale non exclusive", "Shooting offert", "Vidéo des coulisses de la session pour les réseaux sociaux", "Double session de 5 heures (chaque heure supplémentaire : 100 DH)"] },
-  { name: "Pack Premium", price: "à partir de 2500 DH", features: ["Enregistrement", "Mixage", "Mastering", "Tuning vocal avancé +", "Instrumentale exclusive", "Shooting offert", "Vidéo des coulisses de la session pour les réseaux sociaux", "Full session sans limite d'heures"] },
+  { name: "Pack Étudiant", price: "900 DH (800 DH avec carte étudiant)", features: ["Enregistrement (3 h incluses)", "Mixage", "Mastering", "Shooting photo offert", "Heures supplémentaires : +100 DH par tranche de 2 heures"] },
+  { name: "Pack Semi-Pro", price: "1500 DH", features: ["Enregistrement (5 h incluses)", "Mixage", "Mastering", "Shooting photo offert", "Vidéo des coulisses de la session pour les réseaux sociaux", "Session limitée à 5 heures (heures supplémentaires : +100 DH par tranche de 2 heures)"] },
+  { name: "Pack Pro", price: "2000 DH / projet", features: ["Enregistrement (5 h incluses)", "Mixage", "Mastering", "Composition / beatmaking : 3 h de création au studio", "Shooting photo offert", "Vidéo « Sess rec. » : BTS premium de la session", "Session limitée à 5 heures (heures supplémentaires : +100 DH par tranche de 2 heures)"] },
+  { name: "Pack Premium", price: "3500 DH / projet", features: ["Enregistrement", "Mixage", "Mastering", "Beat exclusif avec droits d'exploitation exclusifs", "Composition musicale incluse", "Tuning vocal avancé +", "Shooting photo offert", "Vidéo « Sess rec. »", "Full Session : sans limite d'heures"] },
   { name: "Pack Personnalisé", price: "sur devis", features: ["Services à la carte selon ton projet"] },
 ];
 
