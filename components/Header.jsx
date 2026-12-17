@@ -13,6 +13,7 @@ const BAR_LINKS = [
   { label: { fr: "Studio", ar: "الاستوديو" }, hash: "#studio" },
   { label: { fr: "Packs", ar: "الباقات" }, hash: "#package" },
   { label: { fr: "Sons", ar: "إصداراتنا" }, hash: "#tracks" },
+  { label: { fr: "Nos clips", ar: "كليباتنا" }, hash: "#clips" },
   { label: { fr: "Artistes", ar: "الفنانون" }, hash: "#artists" },
   { label: { fr: "Contact", ar: "اتصل بنا" }, hash: "#contact" },
 ];
@@ -23,7 +24,7 @@ const ALL_LINKS = [
   { label: { fr: "Services", ar: "خدماتنا" }, hash: "#services" },
   { label: { fr: "Studio", ar: "الاستوديو" }, hash: "#studio" },
   { label: { fr: "Sons", ar: "إصداراتنا" }, hash: "#tracks" },
-  { label: { fr: "Clips", ar: "الكليبات" }, hash: "#clips" },
+  { label: { fr: "Nos clips", ar: "كليباتنا" }, hash: "#clips" },
   { label: { fr: "Vie du studio", ar: "حياة الاستوديو" }, hash: "#studio-life" },
   { label: { fr: "Artistes", ar: "الفنانون" }, hash: "#artists" },
   { label: { fr: "Packs", ar: "الباقات" }, hash: "#package" },
@@ -139,19 +140,19 @@ const Header = () => {
           <a
             href={home("#hero")}
             aria-label={tr("Wardd Studio — accueil", "Wardd Studio — الرئيسية")}
-            className="cursor-target flex items-center text-ink"
+            className="cursor-target flex shrink-0 items-center text-ink"
             onClick={() => setOpen(false)}
           >
             <Logo width={54} />
           </a>
 
           {/* Links — desktop */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
             {BAR_LINKS.map((l) => (
               <li key={l.hash}>
                 <a
                   href={home(l.hash)}
-                  className={`cursor-target relative rounded-full px-4 py-2 text-[15px] tracking-[-0.01em] transition-colors duration-200 hover:text-ink ${
+                  className={`cursor-target relative whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] tracking-[-0.01em] transition-colors duration-200 hover:text-ink xl:px-4 xl:text-[15px] ${
                     active === l.hash ? "text-ink" : "text-muted"
                   }`}
                 >
@@ -167,7 +168,7 @@ const Header = () => {
           </ul>
 
           {/* Right side */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <LangSwitch className="hidden sm:inline-flex" />
             <Magnet padding={50} magnetStrength={4} wrapperClassName="hidden sm:inline-block">
               <a
