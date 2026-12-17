@@ -8,27 +8,45 @@ import { useLang } from "@/lib/i18n";
 /* Arabic texts for the tickets (French stays in PACKS below) */
 const AR = {
   "Étudiant": "طالب",
+  "Semi-Pro": "سيمي برو",
   "Pro": "برو",
   "Premium": "بريميوم",
   "900 DH": "900 درهم",
   "1500 DH": "1500 درهم",
-  "Dès 2500 DH": "من 2500 درهم",
+  "2000 DH": "2000 درهم",
+  "3500 DH": "3500 درهم",
   "800 DH avec carte étudiant": "800 درهم ببطاقة الطالب",
   "/ projet": "/ للمشروع",
+  "Une formule essentielle pour enregistrer et finaliser un morceau en studio.":
+    "صيغة أساسية لتسجيل أغنيتك وإنهائها في الاستوديو.",
+  "Une formule pensée pour les artistes qui souhaitent bénéficier d'un accompagnement studio plus complet et de contenu pour leurs réseaux sociaux.":
+    "صيغة مصممة للفنانين الذين يريدون مرافقة أكمل في الاستوديو ومحتوى لشبكاتهم الاجتماعية.",
+  "Une formule de production plus complète, qui associe travail en studio, création instrumentale et contenu vidéo.":
+    "صيغة إنتاج أكمل تجمع بين العمل في الاستوديو وصناعة الإيقاع ومحتوى الفيديو.",
+  "L'expérience studio la plus complète, avec une production musicale personnalisée et une formule Full Session.":
+    "تجربة الاستوديو الأكمل، مع إنتاج موسيقي مخصص وصيغة الجلسة الكاملة.",
   "Enregistrement": "التسجيل",
+  "3 h incluses": "3 ساعات مشمولة",
+  "5 h incluses": "5 ساعات مشمولة",
   "Mixage": "المكساج",
   "Mastering": "الماسترينغ",
-  "Shooting offert": "جلسة تصوير مجانية",
-  "Instrumentale non exclusive": "إيقاع غير حصري",
-  "Instrumentale exclusive": "إيقاع حصري",
+  "Shooting photo offert": "جلسة تصوير مجانية",
+  "Composition / beatmaking": "التأليف / صناعة الإيقاع",
+  "3 h de création au studio": "3 ساعات من الإبداع في الاستوديو",
+  "Beat exclusif avec droits d'exploitation exclusifs": "إيقاع حصري مع حقوق استغلال حصرية",
+  "Composition musicale incluse": "تأليف موسيقي مشمول",
   "Tuning vocal avancé +": "ضبط صوتي متقدم +",
-  "Vidéo des coulisses de ta session pour tes réseaux sociaux": "فيديو من كواليس جلستك لشبكاتك الاجتماعية",
-  "Double session de 5 heures": "جلستان من 5 ساعات",
-  "Chaque heure supplémentaire : 100 DH": "كل ساعة إضافية: 100 درهم",
-  "* Session limitée à 5 heures (chaque heure supplémentaire : 100 DH)": "* الجلسة محددة في 5 ساعات (كل ساعة إضافية: 100 درهم)",
-  "Full session": "جلسة كاملة",
+  "Vidéo des coulisses de la session, pour les réseaux sociaux": "فيديو من كواليس الجلسة لشبكاتك الاجتماعية",
+  "Vidéo « Sess rec. »": "فيديو «\u2066Sess rec.\u2069»",
+  "BTS premium de la session": "كواليس الجلسة بجودة بريميوم",
+  "Session limitée à 5 heures": "الجلسة محددة في 5 ساعات",
+  "Heures supplémentaires : +100 DH par tranche de 2 heures": "الساعات الإضافية: 100+ درهم لكل ساعتين",
+  "* Heures supplémentaires : +100 DH par tranche de 2 heures": "* الساعات الإضافية: 100+ درهم لكل ساعتين",
+  "Full Session": "جلسة كاملة",
   "Sans limite d'heures. Prends tout ton temps.": "بدون حدّ للساعات. خذ كل وقتك.",
 };
+
+const EXTRA_HOURS = "Heures supplémentaires : +100 DH par tranche de 2 heures";
 
 /* ──────────────────────────────────────────────────────────────────────────
    PACKS — edit content here.
@@ -42,17 +60,18 @@ const PACKS = [
     name: "Étudiant",
     price: "900 DH",
     priceNote: "800 DH avec carte étudiant",
+    description: "Une formule essentielle pour enregistrer et finaliser un morceau en studio.",
     featured: false,
     image: "/images/packs/etudiant.jpg",
     imageAlt: "Artiste au micro dans la cabine d'enregistrement",
-    rotate: -3,
+    rotate: 0,
     features: [
-      "Enregistrement",
+      { text: "Enregistrement", detail: "3 h incluses" },
       "Mixage",
       "Mastering",
-      "Shooting offert",
+      "Shooting photo offert",
     ],
-    note: "* Session limitée à 5 heures (chaque heure supplémentaire : 100 DH)",
+    note: `* ${EXTRA_HOURS}`,
     theme: {
       background: "#e9edf2",
       stubBackground: "#f6f8fa",
@@ -61,22 +80,47 @@ const PACKS = [
     },
   },
   {
+    id: "semi-pro",
+    name: "Semi-Pro",
+    price: "1500 DH",
+    description:
+      "Une formule pensée pour les artistes qui souhaitent bénéficier d'un accompagnement studio plus complet et de contenu pour leurs réseaux sociaux.",
+    featured: false,
+    rotate: 0,
+    features: [
+      { text: "Enregistrement", detail: "5 h incluses" },
+      "Mixage",
+      "Mastering",
+      "Shooting photo offert",
+      "Vidéo des coulisses de la session, pour les réseaux sociaux",
+      { text: "Session limitée à 5 heures", detail: EXTRA_HOURS },
+    ],
+    theme: {
+      background: "#e3e9e8",
+      stubBackground: "#f1f5f4",
+      color: "#0a0a0a",
+      borderColor: "#c9d3d1",
+    },
+  },
+  {
     id: "pro",
     name: "Pro",
-    price: "1500 DH",
+    price: "2000 DH",
     priceNote: "/ projet",
+    description:
+      "Une formule de production plus complète, qui associe travail en studio, création instrumentale et contenu vidéo.",
     featured: true,
     image: "/images/packs/pro.jpg",
     imageAlt: "Artiste avec casque en session d'enregistrement",
     rotate: 0,
     features: [
-      "Enregistrement",
+      { text: "Enregistrement", detail: "5 h incluses" },
       "Mixage",
       "Mastering",
-      "Instrumentale non exclusive",
-      "Shooting offert",
-      "Vidéo des coulisses de ta session pour tes réseaux sociaux",
-      { text: "Double session de 5 heures", detail: "Chaque heure supplémentaire : 100 DH" },
+      { text: "Composition / beatmaking", detail: "3 h de création au studio" },
+      "Shooting photo offert",
+      { text: "Vidéo « Sess rec. »", detail: "BTS premium de la session" },
+      { text: "Session limitée à 5 heures", detail: EXTRA_HOURS },
     ],
     theme: {
       background: "#0a0a0a",
@@ -88,22 +132,25 @@ const PACKS = [
   {
     id: "premium",
     name: "Premium",
-    price: "Dès 2500 DH",
+    price: "3500 DH",
     priceNote: "/ projet",
+    description:
+      "L'expérience studio la plus complète, avec une production musicale personnalisée et une formule Full Session.",
     featured: false,
     image: "/images/packs/premium.jpg",
     imageAlt: "Producteur aux claviers dans le studio",
-    rotate: 3,
+    rotate: 0,
     features: [
       "Enregistrement",
       "Mixage",
       "Mastering",
+      "Beat exclusif avec droits d'exploitation exclusifs",
+      "Composition musicale incluse",
       "Tuning vocal avancé +",
-      "Instrumentale exclusive",
-      "Shooting offert",
-      "Vidéo des coulisses de ta session pour tes réseaux sociaux",
+      "Shooting photo offert",
+      { text: "Vidéo « Sess rec. »" },
     ],
-    highlight: { title: "Full session", detail: "Sans limite d'heures. Prends tout ton temps." },
+    highlight: { title: "Full Session", detail: "Sans limite d'heures. Prends tout ton temps." },
     theme: {
       background: "#dde5ee",
       stubBackground: "#eef2f7",
@@ -114,8 +161,7 @@ const PACKS = [
 ];
 
 // Ticket design size (scales down automatically on small screens)
-const TICKET = { width: 360, height: 650, stub: 120 };
-const BODY_H = TICKET.height - TICKET.stub; // 460
+const TICKET = { width: 320, height: 780, stub: 120 };
 
 const Check = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
@@ -172,12 +218,13 @@ const Package = () => {
       </div>
 
       {/* Tickets */}
-      <div className="grid grid-cols-1 justify-items-center gap-14 lg:grid-cols-3 lg:items-start lg:gap-8">
+      {/* 1 column on phones, 2 on tablets / laptops, 4 only where each ticket keeps a readable size */}
+      <div className="grid grid-cols-1 justify-items-center gap-14 md:grid-cols-2 md:items-start md:gap-x-8 md:gap-y-16 min-[1440px]:grid-cols-4 min-[1440px]:gap-x-6">
         {PACKS.map((pack, i) => (
           <div
             key={pack.id}
-            className={`relative w-full max-w-[360px] ${
-              pack.featured ? "lg:-translate-y-6" : ""
+            className={`relative w-full max-w-[320px] ${
+              pack.featured ? "min-[1440px]:-translate-y-6" : ""
             }`}
           >
             {/* Soft contact shadow so the ticket feels like it floats */}
@@ -251,10 +298,10 @@ const Package = () => {
                 </div>
               }
             >
-              {/* Ticket body — positioned on the ticket's own design grid */}
-              <div className="relative h-full">
+              {/* Ticket body — top-to-bottom flow, so nothing can run under the stub */}
+              <div className="flex h-full flex-col px-7 pb-6 pt-7" data-ticket-body>
                 {/* Top pills */}
-                <div className="absolute inset-x-7 top-7 flex items-center justify-between">
+                <div className="flex items-center justify-between">
                   <span
                     className="rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em]"
                     style={{ border: "1px solid color-mix(in srgb, currentColor 25%, transparent)" }}
@@ -269,50 +316,51 @@ const Package = () => {
                 </div>
 
                 {/* Name + price */}
-                <h3 className="absolute inset-x-7 top-[80px] text-[2.9rem] font-extrabold uppercase leading-none tracking-[-0.04em] text-inherit">
+                <h3 className="mt-7 whitespace-nowrap text-[2.4rem] font-extrabold uppercase leading-none tracking-[-0.04em] text-inherit">
                   {a(pack.name)}
                 </h3>
-                <div className="absolute inset-x-7 top-[140px] flex items-baseline gap-2">
+                <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="text-[1.5rem] font-bold tracking-heading">{a(pack.price)}</span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] opacity-60">{a(pack.priceNote)}</span>
+                  {pack.priceNote && (
+                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] opacity-60">{a(pack.priceNote)}</span>
+                  )}
                 </div>
+                <p className="mt-3 text-[13px] leading-snug !text-current opacity-70">{a(pack.description)}</p>
 
                 {/* Divider */}
                 <div
-                  className="absolute inset-x-7 top-[190px] h-px"
+                  className="mb-4 mt-5 h-px shrink-0"
                   style={{ background: "color-mix(in srgb, currentColor 15%, transparent)" }}
                 />
 
                 {/* Features (+ optional note / highlight) */}
-                <div className="absolute inset-x-7 bottom-5 top-[206px] flex flex-col">
-                  <ul className="flex flex-col gap-[9px] text-[14.5px] leading-tight">
-                    {pack.features.map((feature) => {
-                      const f = typeof feature === "string" ? { text: feature } : feature;
-                      return (
-                        <li key={f.text} className="flex items-start gap-3">
-                          <Check />
-                          <span>
-                            {a(f.text)}
-                            {f.detail && <span className="mt-0.5 block text-[12px] opacity-60">{a(f.detail)}</span>}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {pack.note && <p className="mt-auto text-[12px] leading-snug !text-current opacity-60">{a(pack.note)}</p>}
-                  {pack.highlight && (
-                    <div className="relative mt-auto overflow-hidden rounded-2xl bg-ink px-4 py-3 text-white">
-                      <div
-                        className="pointer-events-none absolute -right-6 -top-10 h-24 w-24 rounded-full opacity-70 blur-xl"
-                        style={{ background: "radial-gradient(circle, #0dff88 0%, rgba(13,255,136,0) 70%)" }}
-                      />
-                      <div className="relative flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-[-0.01em]">
-                        <span className="text-[#0dff88]">∞</span> {a(pack.highlight.title)}
-                      </div>
-                      <div className="relative mt-0.5 text-[12px] text-white/70">{a(pack.highlight.detail)}</div>
+                <ul className="flex flex-col gap-[9px] text-[14.5px] leading-tight">
+                  {pack.features.map((feature) => {
+                    const f = typeof feature === "string" ? { text: feature } : feature;
+                    return (
+                      <li key={f.text} className="flex items-start gap-3">
+                        <Check />
+                        <span>
+                          {a(f.text)}
+                          {f.detail && <span className="mt-0.5 block text-[12px] opacity-60">{a(f.detail)}</span>}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {pack.note && <p className="mt-auto pt-4 text-[12px] leading-snug !text-current opacity-60">{a(pack.note)}</p>}
+                {pack.highlight && (
+                  <div className="relative mt-auto overflow-hidden rounded-2xl bg-ink px-4 py-3 text-white">
+                    <div
+                      className="pointer-events-none absolute -right-6 -top-10 h-24 w-24 rounded-full opacity-70 blur-xl"
+                      style={{ background: "radial-gradient(circle, #0dff88 0%, rgba(13,255,136,0) 70%)" }}
+                    />
+                    <div className="relative flex items-center gap-2 text-[15px] font-extrabold uppercase tracking-[-0.01em]">
+                      <span className="text-[#0dff88]">∞</span> {a(pack.highlight.title)}
                     </div>
-                  )}
-                </div>
+                    <div className="relative mt-0.5 text-[12px] text-white/70">{a(pack.highlight.detail)}</div>
+                  </div>
+                )}
               </div>
             </TearTicket>
           </div>
