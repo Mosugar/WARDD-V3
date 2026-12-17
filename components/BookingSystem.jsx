@@ -24,9 +24,15 @@ const LANGS = [
   { code: "ar", label: "العربية" },
 ];
 
-const PACK_IDS = ["pack-etudiant", "pack-professionnel", "pack-premium", "pack-personnalise"];
+const PACK_IDS = ["pack-etudiant", "pack-semi-pro", "pack-professionnel", "pack-premium", "pack-personnalise"];
 // /booking?pack=pro coming from the tickets on the home page
-const QUERY_TO_PACK = { etudiant: "pack-etudiant", pro: "pack-professionnel", premium: "pack-premium", personnalise: "pack-personnalise" };
+const QUERY_TO_PACK = {
+  etudiant: "pack-etudiant",
+  "semi-pro": "pack-semi-pro",
+  pro: "pack-professionnel",
+  premium: "pack-premium",
+  personnalise: "pack-personnalise",
+};
 
 const SLOTS = {
   morning: ["09:00", "10:00", "11:00"],
@@ -368,8 +374,8 @@ const BookingSystem = () => {
                             }}
                             aria-pressed={selected}
                             className={`group relative flex flex-col rounded-[26px] border p-6 text-start transition-all duration-300 hover:-translate-y-0.5 ${
-                              dark ? "bg-ink text-white" : "bg-surface text-ink"
-                            } ${selected ? "border-ink ring-2 ring-ink ring-offset-2 ring-offset-paper" : "border-transparent"}`}
+                              id === "pack-personnalise" ? "sm:col-span-2" : ""
+                            } ${dark ? "bg-ink text-white" : "bg-surface text-ink"} ${selected ? "border-ink ring-2 ring-ink ring-offset-2 ring-offset-paper" : "border-transparent"}`}
                           >
                             <div className="flex items-center justify-between">
                               <span className={`font-mono text-[11px] uppercase tracking-[0.06em] ${dark ? "text-white/50" : "text-subtle"}`}>{s.duration}</span>
