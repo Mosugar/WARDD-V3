@@ -4,6 +4,8 @@ import { useRouter } from "next/router";
 import BlurText from "@/components/ui/BlurText";
 import TearTicket from "@/components/ui/TearTicket";
 import { useLang } from "@/lib/i18n";
+import SessionRecap, { reelEmbedUrl } from "@/components/SessionRecap";
+import { SESSION_RECAP } from "@/data/sessionRecap";
 
 /* Arabic texts for the tickets (French stays in PACKS below) */
 const AR = {
@@ -53,6 +55,7 @@ const EXTRA_HOURS = "Heures supplémentaires : +100 DH par tranche de 2 heures";
    Each pack is a ticket. Tearing the stub off = "Réserver".
    • image:  banner photo (in /public/images/packs)
    • rotate: resting tilt in degrees (the ticket also tilts toward the cursor)
+   • recap:  feature that links to the Session Recap example (when one is set)
    ────────────────────────────────────────────────────────────────────────── */
 const PACKS = [
   {
@@ -119,7 +122,7 @@ const PACKS = [
       "Mastering",
       { text: "Composition / beatmaking", detail: "3 h de création au studio" },
       "Shooting photo offert",
-      { text: "Vidéo « Sess rec. »", detail: "BTS premium de la session" },
+      { text: "Vidéo « Sess rec. »", detail: "BTS premium de la session", recap: true },
       { text: "Session limitée à 5 heures", detail: EXTRA_HOURS },
     ],
     theme: {
@@ -148,7 +151,7 @@ const PACKS = [
       "Composition musicale incluse",
       "Tuning vocal avancé +",
       "Shooting photo offert",
-      { text: "Vidéo « Sess rec. »" },
+      { text: "Vidéo « Sess rec. »", recap: true },
     ],
     highlight: { title: "Full Session", detail: "Sans limite d'heures. Prends tout ton temps." },
     theme: {
@@ -180,6 +183,7 @@ const Package = () => {
   const { tr, isAr } = useLang();
   const a = (fr) => (isAr && AR[fr] ? AR[fr] : fr);
   const router = useRouter();
+  const hasRecap = !!reelEmbedUrl(SESSION_RECAP.reelUrl);
 
   useEffect(() => {
     router.prefetch("/booking");
@@ -343,6 +347,17 @@ const Package = () => {
                         <span>
                           {a(f.text)}
                           {f.detail && <span className="mt-0.5 block text-[12px] opacity-60">{a(f.detail)}</span>}
+                          {f.recap && hasRecap && (
+                            <a
+                              href="#session-recap"
+                              onPointerDown={(e) => e.stopPropagation()}
+                              data-cursor-label={tr("Voir", "شاهد")}
+                              className="cursor-target mt-1 flex w-fit items-center gap-1 text-[12px] font-medium underline underline-offset-[3px]"
+                            >
+                              {tr("Voir un exemple", "شاهد مثالاً")}
+                              <span aria-hidden="true">↓</span>
+                            </a>
+                          )}
                         </span>
                       </li>
                     );
@@ -366,6 +381,8 @@ const Package = () => {
           </div>
         ))}
       </div>
+
+      <SessionRecap />
     </section>
   );
 };
