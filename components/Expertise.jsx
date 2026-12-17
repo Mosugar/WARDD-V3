@@ -37,7 +37,8 @@ const Expertise = () => {
   }, []);
 
   return (
-    <section id="services" className="container-x section-y">
+    <section id="services" className="container-x section-y pt-0">
+      {/* No top padding: About's bottom padding already separates the two sections */}
       {/* Heading */}
       <div className="mb-8 lg:mb-12">
         <span className="label">{tr("Notre expertise", "خبرتنا")}</span>
