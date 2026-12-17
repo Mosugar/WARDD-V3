@@ -163,7 +163,7 @@ const PACKS = [
 ];
 
 // Ticket design size (scales down automatically on small screens)
-const TICKET = { width: 320, height: 780, stub: 120 };
+const TICKET = { width: 320, height: 700, stub: 104 };
 
 const Check = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
@@ -226,7 +226,7 @@ const Package = () => {
         {PACKS.map((pack, i) => (
           <div
             key={pack.id}
-            className={`relative w-full max-w-[320px] ${
+            className={`relative w-full max-w-[300px] ${
               pack.featured ? "min-[1440px]:-translate-y-6" : ""
             }`}
           >
@@ -302,7 +302,7 @@ const Package = () => {
               }
             >
               {/* Ticket body — top-to-bottom flow, so nothing can run under the stub */}
-              <div className="flex h-full flex-col px-7 pb-6 pt-7" data-ticket-body>
+              <div className="flex h-full flex-col px-6 pb-5 pt-6" data-ticket-body>
                 {/* Top pills */}
                 <div className="flex items-center justify-between">
                   <span
@@ -319,25 +319,25 @@ const Package = () => {
                 </div>
 
                 {/* Name + price */}
-                <h3 className="mt-7 whitespace-nowrap text-[2.4rem] font-extrabold uppercase leading-none tracking-[-0.04em] text-inherit">
+                <h3 className="mt-5 whitespace-nowrap text-[2.15rem] font-extrabold uppercase leading-none tracking-[-0.04em] text-inherit">
                   {a(pack.name)}
                 </h3>
-                <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="text-[1.5rem] font-bold tracking-heading">{a(pack.price)}</span>
                   {pack.priceNote && (
                     <span className="font-mono text-[11px] uppercase tracking-[0.06em] opacity-60">{a(pack.priceNote)}</span>
                   )}
                 </div>
-                <p className="mt-3 text-[13px] leading-snug !text-current opacity-70">{a(pack.description)}</p>
+                <p className="mt-2.5 text-[12.5px] leading-snug !text-current opacity-70">{a(pack.description)}</p>
 
                 {/* Divider */}
                 <div
-                  className="mb-4 mt-5 h-px shrink-0"
+                  className="mb-3.5 mt-4 h-px shrink-0"
                   style={{ background: "color-mix(in srgb, currentColor 15%, transparent)" }}
                 />
 
                 {/* Features (+ optional note / highlight) */}
-                <ul className="flex flex-col gap-[9px] text-[14.5px] leading-tight">
+                <ul className="flex flex-col gap-[7px] text-[14px] leading-tight">
                   {pack.features.map((feature) => {
                     const f = typeof feature === "string" ? { text: feature } : feature;
                     return (
