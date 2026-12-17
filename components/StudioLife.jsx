@@ -5,16 +5,18 @@ import { useLang } from "@/lib/i18n";
 /* ── Edit photos and link here ───────────────────────────────────────── */
 const INSTAGRAM_URL = "https://www.instagram.com/warddstudio/";
 const PHOTOS = [
-  "/studiolife/1.jpg", "/studiolife/2.jpg", "/studiolife/3.JPG", "/studiolife/4.JPG",
-  "/studiolife/5.JPG", "/studiolife/6.JPG", "/studiolife/7.JPG", "/studiolife/8.JPG",
-  "/studiolife/9.jpg", "/studiolife/10.JPG", "/studiolife/11.JPG", "/studiolife/12.JPG",
-  "/studiolife/13.jpg", "/studiolife/14.jpg", "/studiolife/15.jpg", "/studiolife/16.JPG",
-  "/studiolife/17.JPG", "/studiolife/18.JPG", "/studiolife/19.JPG", "/studiolife/20.jpg",
-  "/studiolife/21.jpg", "/studiolife/22.jpg",
+  "/studiolife/1.jpg", "/studiolife/2.jpg", "/studiolife/3.jpg", "/studiolife/4.JPG",
+  "/studiolife/5.JPG", "/studiolife/6.JPG", "/studiolife/7.JPG", "/studiolife/8.jpg",
+  "/studiolife/9.jpg", "/studiolife/10.jpg", "/studiolife/11.jpg",
 ];
 
 const COLS = 4;
-const columns = Array.from({ length: COLS }, (_, c) => PHOTOS.filter((_, i) => i % COLS === c));
+// At least 4 photos per column so each loop is taller than the wall (no empty gap
+// with few photos); the list wraps around, so every column starts at a different photo.
+const PER_COL = Math.max(4, Math.ceil(PHOTOS.length / COLS));
+const columns = Array.from({ length: COLS }, (_, c) =>
+  Array.from({ length: PER_COL }, (_, k) => PHOTOS[(c + k * COLS) % PHOTOS.length])
+);
 
 // Each column drifts at its own pace; odd columns move the other way.
 const SPEEDS = [52, 64, 48, 60];
