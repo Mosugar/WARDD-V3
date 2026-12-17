@@ -84,7 +84,7 @@ const Clips = ({ clips = [] }) => {
   const author = clip.author || "Wardd Studio";
 
   return (
-    <section id="clips" className="container-x section-y">
+    <section id="clips" className="container-x section-y pt-0">
       {/* Heading */}
       <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
         <div>

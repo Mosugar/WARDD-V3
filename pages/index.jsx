@@ -44,9 +44,9 @@ export default function Home({ tracks, clips }) {
         <Expertise />
         <Tracks tracks={tracks} />
         <BeatsShowcase />
+        <Clips clips={clips} />
         <Studio />
         <Package />
-        <Clips clips={clips} />
         <StudioLife />
         <Artists />
         {/* <Faqs /> */}

@@ -21,7 +21,7 @@ const SPEEDS = [52, 64, 48, 60];
 const StudioLife = () => {
   const { tr } = useLang();
   return (
-    <section id="studio-life" className="container-wide section-y">
+    <section id="studio-life" className="container-wide section-y pt-0">
       <div className="relative overflow-hidden rounded-[28px] bg-[#0a0a0b] sm:rounded-[36px]">
         {/* Photo wall */}
         <div className="relative h-[460px] overflow-hidden sm:h-[540px] lg:h-[min(640px,82svh)]">
