@@ -5,6 +5,7 @@ import {
   Expertise,
   Package,
   Tracks,
+  BeatsShowcase,
   Clips,
   Studio,
   StudioLife,
@@ -42,6 +43,7 @@ export default function Home({ tracks, clips }) {
         <About />
         <Expertise />
         <Tracks tracks={tracks} />
+        <BeatsShowcase />
         <Studio />
         <Package />
         <Clips clips={clips} />
