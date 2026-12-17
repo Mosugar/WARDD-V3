@@ -10,6 +10,7 @@ const PHOTOS = [
   "/studiolife/9.jpg", "/studiolife/10.JPG", "/studiolife/11.JPG", "/studiolife/12.JPG",
   "/studiolife/13.jpg", "/studiolife/14.jpg", "/studiolife/15.jpg", "/studiolife/16.JPG",
   "/studiolife/17.JPG", "/studiolife/18.JPG", "/studiolife/19.JPG", "/studiolife/20.jpg",
+  "/studiolife/21.jpg", "/studiolife/22.jpg",
 ];
 
 const COLS = 4;
