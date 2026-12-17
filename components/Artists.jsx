@@ -9,6 +9,7 @@ import { useLang } from "@/lib/i18n";
    name: the artist's name (leave "" to show the photo only)
    ────────────────────────────────────────────────────────────────────── */
 const ARTISTS = [
+  { src: "/art/1 1 1.jpg", name: "" },
   { src: "/art/1.JPG", name: "" },
   { src: "/art/2.JPG", name: "" },
   { src: "/art/3.JPG", name: "" },
