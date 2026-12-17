@@ -4,11 +4,17 @@ import { useLang } from "@/lib/i18n";
 
 /* ── Edit photos and link here ───────────────────────────────────────── */
 const INSTAGRAM_URL = "https://www.instagram.com/warddstudio/";
-const PHOTOS = [
-  "/studiolife/1.jpg", "/studiolife/2.jpg", "/studiolife/3.jpg", "/studiolife/4.JPG",
-  "/studiolife/5.JPG", "/studiolife/6.JPG", "/studiolife/7.JPG", "/studiolife/8.jpg",
-  "/studiolife/9.jpg", "/studiolife/10.jpg", "/studiolife/11.jpg",
-];
+// Every photo in /public/studiolife, in number order (1, 2, … 10, 11).
+// The list is read from the folder when the site is built: add or delete a
+// file there and the wall follows, no code to change. ("weak" = list only,
+// the photos themselves are not bundled.)
+const PHOTOS = require
+  .context("../public/studiolife", false, /\.(jpe?g|png|webp|avif)$/i, "weak")
+  .keys()
+  .map((k) => k.replace(/^\.\//, ""))
+  .filter((f, i, all) => all.indexOf(f) === i)
+  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b))
+  .map((f) => `/studiolife/${f}`);
 
 const COLS = 4;
 // At least 4 photos per column so each loop is taller than the wall (no empty gap
