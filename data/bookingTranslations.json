@@ -43,21 +43,27 @@
     "services": {
       "pack-etudiant": {
         "name": "PACK ÉTUDIANT",
-        "duration": "Session complète",
+        "duration": "3 h d'enregistrement",
         "price": "900 DH (800 DH avec carte étudiant)",
-        "description": "Enregistrement, Mixage, Mastering, Shooting offert. Session limitée à 5 heures (chaque heure supplémentaire : 100 DH)"
+        "description": "Enregistrement (3 h incluses), Mixage, Mastering, Shooting photo offert. Heures supplémentaires : +100 DH par tranche de 2 heures"
+      },
+      "pack-semi-pro": {
+        "name": "PACK SEMI-PRO",
+        "duration": "5 h d'enregistrement",
+        "price": "1500 DH",
+        "description": "Enregistrement (5 h incluses), Mixage, Mastering, Shooting photo offert, Vidéo des coulisses de la session pour les réseaux sociaux. Session limitée à 5 heures (heures supplémentaires : +100 DH par tranche de 2 heures)"
       },
       "pack-professionnel": {
-        "name": "PACK PROFESSIONNEL",
-        "duration": "Session complète",
-        "price": "1500 DH",
-        "description": "Enregistrement, Mixage, Mastering, Instrumentale non exclusive, Shooting offert, Vidéo des coulisses de ta session pour tes réseaux sociaux, Double session de 5 heures (chaque heure supplémentaire : 100 DH)"
+        "name": "PACK PRO",
+        "duration": "5 h d'enregistrement",
+        "price": "2000 DH / projet",
+        "description": "Enregistrement (5 h incluses), Mixage, Mastering, Composition / beatmaking (3 h de création au studio), Shooting photo offert, Vidéo « Sess rec. » : BTS premium de la session. Session limitée à 5 heures (heures supplémentaires : +100 DH par tranche de 2 heures)"
       },
       "pack-premium": {
         "name": "PACK PREMIUM",
-        "duration": "Session complète",
-        "price": "À partir de 2500 DH",
-        "description": "Enregistrement, Mixage, Mastering, Tuning vocal avancé +, Instrumentale exclusive, Shooting offert, Vidéo des coulisses de ta session pour tes réseaux sociaux, Full session sans limite d'heures"
+        "duration": "Full Session",
+        "price": "3500 DH / projet",
+        "description": "Enregistrement, Mixage, Mastering, Beat exclusif avec droits d'exploitation exclusifs, Composition musicale incluse, Tuning vocal avancé +, Shooting photo offert, Vidéo « Sess rec. ». Full Session : sans limite d'heures"
       },
       "pack-personnalise": {
         "name": "PACK PERSONNALISÉ",
@@ -196,21 +202,27 @@
     "services": {
       "pack-etudiant": {
         "name": "STUDENT PACKAGE",
-        "duration": "Complete session",
+        "duration": "3 h of recording",
         "price": "900 DH (800 DH with a student card)",
-        "description": "Recording, Mixing, Mastering, Free photo shoot. Session limited to 5 hours (each extra hour: 100 DH)"
+        "description": "Recording (3 h included), Mixing, Mastering, Free photo shoot. Extra time: +100 DH per 2-hour block"
+      },
+      "pack-semi-pro": {
+        "name": "SEMI-PRO PACKAGE",
+        "duration": "5 h of recording",
+        "price": "1500 DH",
+        "description": "Recording (5 h included), Mixing, Mastering, Free photo shoot, Behind-the-scenes video of the session for social media. Session limited to 5 hours (extra time: +100 DH per 2-hour block)"
       },
       "pack-professionnel": {
-        "name": "PROFESSIONAL PACKAGE",
-        "duration": "Complete session",
-        "price": "1500 DH",
-        "description": "Recording, Mixing, Mastering, Non-exclusive beat, Free photo shoot, Behind-the-scenes video of your session for social media, Double 5-hour session (each extra hour: 100 DH)"
+        "name": "PRO PACKAGE",
+        "duration": "5 h of recording",
+        "price": "2000 DH / project",
+        "description": "Recording (5 h included), Mixing, Mastering, Composition / beatmaking (3 h of creation in the studio), Free photo shoot, \"Sess rec.\" video: premium BTS of the session. Session limited to 5 hours (extra time: +100 DH per 2-hour block)"
       },
       "pack-premium": {
         "name": "PREMIUM PACKAGE",
-        "duration": "Complete session",
-        "price": "From 2500 DH",
-        "description": "Recording, Mixing, Mastering, Advanced vocal tuning +, Exclusive beat, Free photo shoot, Behind-the-scenes video of your session for social media, Full session with no time limit"
+        "duration": "Full Session",
+        "price": "3500 DH / project",
+        "description": "Recording, Mixing, Mastering, Exclusive beat with exclusive usage rights, Music composition included, Advanced vocal tuning +, Free photo shoot, \"Sess rec.\" video. Full Session: no time limit"
       },
       "pack-personnalise": {
         "name": "CUSTOM PACKAGE",
@@ -349,21 +361,27 @@
     "services": {
       "pack-etudiant": {
         "name": "باقة الطلاب",
-        "duration": "جلسة كاملة",
+        "duration": "3 ساعات تسجيل",
         "price": "900 درهم (800 درهم مع بطاقة الطالب)",
-        "description": "التسجيل، المكساج، الماسترينغ، تصوير مجاني. الجلسة محدودة في 5 ساعات (كل ساعة إضافية: 100 درهم)"
+        "description": "التسجيل (3 ساعات مشمولة)، المكساج، الماسترينغ، جلسة تصوير مجانية. الساعات الإضافية: 100+ درهم لكل ساعتين"
+      },
+      "pack-semi-pro": {
+        "name": "باقة سيمي برو",
+        "duration": "5 ساعات تسجيل",
+        "price": "1500 درهم",
+        "description": "التسجيل (5 ساعات مشمولة)، المكساج، الماسترينغ، جلسة تصوير مجانية، فيديو من كواليس الجلسة لشبكاتك الاجتماعية. الجلسة محددة في 5 ساعات (الساعات الإضافية: 100+ درهم لكل ساعتين)"
       },
       "pack-professionnel": {
-        "name": "الباقة المهنية",
-        "duration": "جلسة كاملة",
-        "price": "1500 درهم",
-        "description": "التسجيل، المكساج، الماسترينغ، إيقاع غير حصري، تصوير مجاني، فيديو كواليس الجلسة لشبكاتك الاجتماعية، جلستان من 5 ساعات (كل ساعة إضافية: 100 درهم)"
+        "name": "باقة برو",
+        "duration": "5 ساعات تسجيل",
+        "price": "2000 درهم / للمشروع",
+        "description": "التسجيل (5 ساعات مشمولة)، المكساج، الماسترينغ، التأليف / صناعة الإيقاع (3 ساعات من الإبداع في الاستوديو)، جلسة تصوير مجانية، فيديو «⁦Sess rec.⁩»: كواليس الجلسة بجودة بريميوم. الجلسة محددة في 5 ساعات (الساعات الإضافية: 100+ درهم لكل ساعتين)"
       },
       "pack-premium": {
-        "name": "الباقة المميزة",
+        "name": "باقة بريميوم",
         "duration": "جلسة كاملة",
-        "price": "ابتداءً من 2500 درهم",
-        "description": "التسجيل، المكساج، الماسترينغ، ضبط صوتي متقدم +، إيقاع حصري، تصوير مجاني، فيديو كواليس الجلسة لشبكاتك الاجتماعية، جلسة كاملة بلا حدود زمنية"
+        "price": "3500 درهم / للمشروع",
+        "description": "التسجيل، المكساج، الماسترينغ، إيقاع حصري مع حقوق استغلال حصرية، تأليف موسيقي مشمول، ضبط صوتي متقدم +، جلسة تصوير مجانية، فيديو «⁦Sess rec.⁩». جلسة كاملة: بدون حدّ للساعات"
       },
       "pack-personnalise": {
         "name": "باقة مخصصة",
@@ -502,21 +520,27 @@
     "services": {
       "pack-etudiant": {
         "name": "باقة الطلبة",
-        "duration": "جلسة كاملة",
+        "duration": "3 سوايع ديال التسجيل",
         "price": "900 درهم (800 درهم بكارط الطالب)",
-        "description": "التسجيل، الميكساج، الماسترينغ، تصوير فابور. الجلسة محدودة ف 5 ساعات (كل ساعة زايدة: 100 درهم)"
+        "description": "التسجيل (3 سوايع داخلين)، الميكساج، الماسترينغ، تصوير فابور. السوايع الزايدين: 100+ درهم على كل جوج سوايع"
+      },
+      "pack-semi-pro": {
+        "name": "باقة سيمي برو",
+        "duration": "5 سوايع ديال التسجيل",
+        "price": "1500 درهم",
+        "description": "التسجيل (5 سوايع داخلين)، الميكساج، الماسترينغ، تصوير فابور، فيديو ديال الكواليس ديال الجلسة للسوشيال ميديا. الجلسة محدودة ف 5 سوايع (السوايع الزايدين: 100+ درهم على كل جوج سوايع)"
       },
       "pack-professionnel": {
-        "name": "الباقة المهنية",
-        "duration": "جلسة كاملة",
-        "price": "1500 درهم",
-        "description": "التسجيل، الميكساج، الماسترينغ، بيت ماشي حصري، تصوير فابور، فيديو ديال الكواليس ديال الجلسة للسوشيال ميديا، جوج جلسات ديال 5 ساعات (كل ساعة زايدة: 100 درهم)"
+        "name": "باقة برو",
+        "duration": "5 سوايع ديال التسجيل",
+        "price": "2000 درهم / للمشروع",
+        "description": "التسجيل (5 سوايع داخلين)، الميكساج، الماسترينغ، التأليف / البيتميكينغ (3 سوايع ديال الإبداع فالستوديو)، تصوير فابور، فيديو «⁦Sess rec.⁩»: كواليس الجلسة بجودة بريميوم. الجلسة محدودة ف 5 سوايع (السوايع الزايدين: 100+ درهم على كل جوج سوايع)"
       },
       "pack-premium": {
-        "name": "الباقة المميزة",
-        "duration": "جلسة كاملة",
-        "price": "من 2500 درهم وطالع",
-        "description": "التسجيل، الميكساج، الماسترينغ، تيونينغ متقدم +، بيت حصري، تصوير فابور، فيديو ديال الكواليس ديال الجلسة للسوشيال ميديا، Full session بلا حدود ديال الوقت"
+        "name": "باقة بريميوم",
+        "duration": "Full Session",
+        "price": "3500 درهم / للمشروع",
+        "description": "التسجيل، الميكساج، الماسترينغ، بيت حصري مع حقوق الاستغلال الحصرية، التأليف الموسيقي داخل، تيونينغ متقدم +، تصوير فابور، فيديو «⁦Sess rec.⁩». ⁦Full Session⁩: بلا حدود ديال الوقت"
       },
       "pack-personnalise": {
         "name": "باقة مخصصة",

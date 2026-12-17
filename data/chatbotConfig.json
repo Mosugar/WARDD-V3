@@ -51,32 +51,48 @@
       "name_en": "Student Pack",
       "name_ar": "باقة الطلاب",
       "name_darija": "باقة الطلبة",
-      "price": "700 DH",
+      "price": "900 DH (800 DH avec carte étudiant)",
       "features": [
-        "Enregistrement + Mixage + Mastering",
-        "Shooting offert + Contenu réseaux sociaux"
+        "Enregistrement (3 h incluses) + Mixage + Mastering",
+        "Shooting photo offert",
+        "Heures supplémentaires : +100 DH par tranche de 2 heures"
       ]
     },
     {
-      "name": "Pack Professionnel",
-      "name_en": "Professional Pack",
-      "name_ar": "الباقة المهنية",
-      "name_darija": "الباقة المهنية",
-      "price": "1100 DH",
+      "name": "Pack Semi-Pro",
+      "name_en": "Semi-Pro Pack",
+      "name_ar": "باقة سيمي برو",
+      "name_darija": "باقة سيمي برو",
+      "price": "1500 DH",
       "features": [
-        "Tout du pack étudiant",
-        "Instru exclusif + Tuning vocal avancé"
+        "Enregistrement (5 h incluses) + Mixage + Mastering",
+        "Shooting photo offert + Vidéo des coulisses pour les réseaux sociaux",
+        "Session limitée à 5 heures (heures supplémentaires : +100 DH par tranche de 2 heures)"
+      ]
+    },
+    {
+      "name": "Pack Pro",
+      "name_en": "Pro Pack",
+      "name_ar": "باقة برو",
+      "name_darija": "باقة برو",
+      "price": "2000 DH / projet",
+      "features": [
+        "Enregistrement (5 h incluses) + Mixage + Mastering",
+        "Composition / beatmaking : 3 h de création au studio",
+        "Shooting photo offert + Vidéo « Sess rec. »",
+        "Session limitée à 5 heures (heures supplémentaires : +100 DH par tranche de 2 heures)"
       ]
     },
     {
       "name": "Pack Premium",
       "name_en": "Premium Pack",
-      "name_ar": "الباقة المميزة",
-      "name_darija": "الباقة المميزة",
-      "price": "1700 DH",
+      "name_ar": "باقة بريميوم",
+      "name_darija": "باقة بريميوم",
+      "price": "3500 DH / projet",
       "features": [
-        "Service complet premium",
-        "Instru non exclusif + Services avancés"
+        "Beat exclusif avec droits d'exploitation exclusifs + Composition musicale incluse",
+        "Tuning vocal avancé + Shooting photo offert + Vidéo « Sess rec. »",
+        "Full Session : sans limite d'heures"
       ]
     },
     {
