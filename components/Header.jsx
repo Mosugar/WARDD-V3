@@ -10,9 +10,9 @@ import Magnet from "@/components/ui/Magnet";
 const BAR_LINKS = [
   { label: { fr: "À propos", ar: "من نحن" }, hash: "#about" },
   { label: { fr: "Services", ar: "خدماتنا" }, hash: "#services" },
+  { label: { fr: "Sons", ar: "إصداراتنا" }, hash: "#tracks" },
   { label: { fr: "Studio", ar: "الاستوديو" }, hash: "#studio" },
   { label: { fr: "Packs", ar: "الباقات" }, hash: "#package" },
-  { label: { fr: "Sons", ar: "إصداراتنا" }, hash: "#tracks" },
   { label: { fr: "Nos clips", ar: "كليباتنا" }, hash: "#clips" },
   { label: { fr: "Artistes", ar: "الفنانون" }, hash: "#artists" },
   { label: { fr: "Contact", ar: "اتصل بنا" }, hash: "#contact" },
@@ -22,12 +22,12 @@ const BAR_LINKS = [
 const ALL_LINKS = [
   { label: { fr: "À propos", ar: "من نحن" }, hash: "#about" },
   { label: { fr: "Services", ar: "خدماتنا" }, hash: "#services" },
-  { label: { fr: "Studio", ar: "الاستوديو" }, hash: "#studio" },
   { label: { fr: "Sons", ar: "إصداراتنا" }, hash: "#tracks" },
+  { label: { fr: "Studio", ar: "الاستوديو" }, hash: "#studio" },
+  { label: { fr: "Packs", ar: "الباقات" }, hash: "#package" },
   { label: { fr: "Nos clips", ar: "كليباتنا" }, hash: "#clips" },
   { label: { fr: "Vie du studio", ar: "حياة الاستوديو" }, hash: "#studio-life" },
   { label: { fr: "Artistes", ar: "الفنانون" }, hash: "#artists" },
-  { label: { fr: "Packs", ar: "الباقات" }, hash: "#package" },
   { label: { fr: "Contact", ar: "اتصل بنا" }, hash: "#contact" },
 ];
 
