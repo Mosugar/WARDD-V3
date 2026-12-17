@@ -4,8 +4,7 @@ import { useRouter } from "next/router";
 import BlurText from "@/components/ui/BlurText";
 import TearTicket from "@/components/ui/TearTicket";
 import { useLang } from "@/lib/i18n";
-import SessionRecap, { reelEmbedUrl } from "@/components/SessionRecap";
-import { SESSION_RECAP } from "@/data/sessionRecap";
+import SessionRecap, { hasSessionRecap } from "@/components/SessionRecap";
 
 /* Arabic texts for the tickets (French stays in PACKS below) */
 const AR = {
@@ -183,7 +182,7 @@ const Package = () => {
   const { tr, isAr } = useLang();
   const a = (fr) => (isAr && AR[fr] ? AR[fr] : fr);
   const router = useRouter();
-  const hasRecap = !!reelEmbedUrl(SESSION_RECAP.reelUrl);
+  const hasRecap = hasSessionRecap();
 
   useEffect(() => {
     router.prefetch("/booking");

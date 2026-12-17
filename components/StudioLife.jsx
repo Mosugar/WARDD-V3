@@ -4,16 +4,25 @@ import { useLang } from "@/lib/i18n";
 
 /* ── Edit photos and link here ───────────────────────────────────────── */
 const INSTAGRAM_URL = "https://www.instagram.com/warddstudio/";
-const PHOTOS = [
-  "/studiolife/1.jpg", "/studiolife/2.jpg", "/studiolife/3.JPG", "/studiolife/4.JPG",
-  "/studiolife/5.JPG", "/studiolife/6.JPG", "/studiolife/7.JPG", "/studiolife/8.JPG",
-  "/studiolife/9.jpg", "/studiolife/10.JPG", "/studiolife/11.JPG", "/studiolife/12.JPG",
-  "/studiolife/13.jpg", "/studiolife/14.jpg", "/studiolife/15.jpg", "/studiolife/16.JPG",
-  "/studiolife/17.JPG", "/studiolife/18.JPG", "/studiolife/19.JPG", "/studiolife/20.jpg",
-];
+// Every photo in /public/studiolife, in number order (1, 2, … 10, 11).
+// The list is read from the folder when the site is built: add or delete a
+// file there and the wall follows, no code to change. ("weak" = list only,
+// the photos themselves are not bundled.)
+const PHOTOS = require
+  .context("../public/studiolife", false, /\.(jpe?g|png|webp|avif)$/i, "weak")
+  .keys()
+  .map((k) => k.replace(/^\.\//, ""))
+  .filter((f, i, all) => all.indexOf(f) === i)
+  .sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b))
+  .map((f) => `/studiolife/${f}`);
 
 const COLS = 4;
-const columns = Array.from({ length: COLS }, (_, c) => PHOTOS.filter((_, i) => i % COLS === c));
+// At least 4 photos per column so each loop is taller than the wall (no empty gap
+// with few photos); the list wraps around, so every column starts at a different photo.
+const PER_COL = Math.max(4, Math.ceil(PHOTOS.length / COLS));
+const columns = Array.from({ length: COLS }, (_, c) =>
+  Array.from({ length: PER_COL }, (_, k) => PHOTOS[(c + k * COLS) % PHOTOS.length])
+);
 
 // Each column drifts at its own pace; odd columns move the other way.
 const SPEEDS = [52, 64, 48, 60];
@@ -21,7 +30,7 @@ const SPEEDS = [52, 64, 48, 60];
 const StudioLife = () => {
   const { tr } = useLang();
   return (
-    <section id="studio-life" className="container-wide section-y">
+    <section id="studio-life" className="container-wide section-y pt-0">
       <div className="relative overflow-hidden rounded-[28px] bg-[#0a0a0b] sm:rounded-[36px]">
         {/* Photo wall */}
         <div className="relative h-[460px] overflow-hidden sm:h-[540px] lg:h-[min(640px,82svh)]">
